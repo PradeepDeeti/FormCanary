@@ -1,0 +1,25 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# Browser sessions, network captures and local test output
+playwright-report/
+test-results/
+coverage/
+*.har
+*.mov
+*.webm
+*.pcap
+*.pcapng
+*.zip
+*.crx
+
+# Local settings and signing material
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.p12
+*.pfx

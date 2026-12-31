@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FormCanary</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="shared.js" defer></script>
+  <script src="panel.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body class="popup">
+  <header class="bar">
+    <div class="brand"><img src="icons/mark.svg" width="30" height="30" alt="">FormCanary <span id="version"></span></div>
+    <button id="disable" class="switch" role="switch" aria-label="Email monitoring" aria-checked="true" hidden>On <span></span></button>
+  </header>
+  <main>
+    <p id="loading" role="status">Checking access…</p>
+    <section id="off" hidden>
+      <div class="hero">
+        <img src="icons/watch.svg" alt="" width="184" height="105">
+        <h1>Did your email leave early?</h1>
+        <p>Get an alert if a request includes your email before you submit a form.</p>
+      </div>
+      <div class="intro">
+        <h2>Why Chrome asks for access</h2>
+        <p>FormCanary needs access to all HTTP and HTTPS sites to see where requests go. It adds a page script to check beacons. Checks run locally. Alerts clear when you leave the page.</p>
+        <button class="primary" id="enable">Turn on alerts <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+    <section id="current" hidden></section>
+    <p id="error" role="alert" hidden></p>
+  </main>
+  <footer class="bottom">
+    <button class="link" id="demo">Try a sample signup <span aria-hidden="true">↗</span></button>
+    <button class="link" id="info">Privacy &amp; limits</button>
+  </footer>
+  <dialog aria-labelledby="detailsTitle" id="details">
+    <div class="dialogBody">
+      <h2 id="detailsTitle">Privacy &amp; limits</h2>
+      <h3>What gets checked?</h3>
+      <p>After you edit a recognized email field, FormCanary checks supported outgoing URLs and bodies for five minutes or until submission or reset. Clicking away keeps the check active.</p>
+      <p>A page script wraps sendBeacon to check small text and JSON uploads. An alert marked “Body via page script” combines that evidence with a Chrome request. A page can interfere with this check.</p>
+      <h3>What does an alert mean?</h3>
+      <p>A request was attempted. Delivery is unknown. Some sites check accounts early or use custom buttons without a form submit event. A different hostname can belong to the same company.</p>
+      <h3>What can it miss?</h3>
+      <p>Frames, password fields, custom inputs, some autofill, encrypted or transformed data, large bodies, and traffic outside supported requests. Pages must use HTTPS or a supported localhost address.</p>
+      <h3>What stays on this device?</h3>
+      <p>Chrome provides broad site and request access. FormCanary keeps up to ten alert groups in page memory. It sends no analytics, saves no addresses and blocks no requests. Turning it off removes site access.</p>
+      <button class="primary" id="close">Got it</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>FormCanary • Test a signup</title>
+  <link rel="icon" href="icons/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="inspect.js" defer></script>
+  <script src="shared.js" defer></script>
+  <script src="tracker.js" defer></script>
+  <script src="panel.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header class="demoBar">
+    <div class="brand"><img src="icons/mark.svg" width="34" height="34" alt="">FormCanary</div>
+    <a href="#live">Test the installed extension ↓</a>
+  </header>
+  <main>
+    <div class="playground">
+      <section class="introDemo">
+        <span class="pill">Offline simulation</span>
+        <h1>Try a signup.<br><span>Watch for an alert.</span></h1>
+        <p>Enter <bdi>river@example.test</bdi> to simulate an early request.<br>Expect an automatic demo alert. Nothing leaves this page.</p>
+        <form id="signup" autocomplete="off" novalidate>
+          <label for="behavior">Simulated site behavior</label>
+          <select id="behavior">
+            <option value="early">Share the email while I type</option>
+            <option value="blur">Share the email when I leave the field</option>
+            <option value="submit">Wait until I submit</option>
+            <option value="different">Share a different address</option>
+          </select>
+          <div class="fieldLabel">
+            <label for="email">Demo email</label>
+          </div>
+          <input type="email" id="email" placeholder="river@example.test" autocomplete="off" spellcheck="false" maxlength="80" autocapitalize="none" aria-describedby="hint">
+          <p id="hint">Use only <bdi>river@example.test</bdi>. No real email needed.</p>
+          <div class="actions">
+            <button class="primary" id="submit" type="submit">Submit signup</button>
+            <button class="link" id="reset" type="reset">Start over</button>
+          </div>
+        </form>
+        <p class="explain" id="explain" role="status"></p>
+      </section>
+      <section class="stage" aria-label="Popup preview">
+        <div class="preview">
+          <header class="bar">
+            <div class="brand"><img src="icons/mark.svg" width="30" height="30" alt="">FormCanary</div>
+            <span class="pill">Preview</span>
+          </header>
+          <div class="panelContent" id="preview"></div>
+        </div>
+      </section>
+    </div>
+    <section id="live" tabindex="-1">
+      <h2>Test the installed extension</h2>
+      <p id="connection" role="status">Checking the extension…</p>
+      <p>The simulation above doesn’t test Chrome’s network events. To trigger a real alert using a request that stays on your computer, use the local test page.</p>
+      <ol>
+        <li>Open Terminal in the FormCanary source folder and run <code>npm run demo</code> with Node.js 22 or later.</li>
+        <li>Open the printed <code>http://127.0.0.1:…</code> link in Chrome with FormCanary turned on.</li>
+        <li>Enter <code>river@example.test</code>. The page sends it to localhost immediately, so FormCanary should show an alert and a badge without a click.</li>
+        <li>Select <strong>Test leaving the email field</strong> and enter the sample. Expect an alert only after pressing Tab or clicking outside the field.</li>
+        <li>Select <strong>Compare with a normal signup</strong>, enter the sample again and choose <strong>Submit normally</strong>. Expect no alert. Press Ctrl+C in Terminal to stop the test server.</li>
+      </ol>
+    </section>
+  </main>
+  <aside id="toast" role="status" hidden>
+    <button type="button" id="dismiss" aria-label="Dismiss demo alert">×</button>
+    <small>FormCanary · Simulated alert</small>
+    <strong>Email in an early request</strong>
+    The signup page tried to send the sample email to <bdi>metrics.example.test</bdi> before submission.
+  </aside>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "formcanary",
+  "version": "0.1.6",
+  "private": true,
+  "description": "Local alerts for email in requests before form submission",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "test": "node tools/build.cjs --check && node --test test/*.test.cjs",
+    "demo": "node tools/local-demo.cjs",
+    "package": "node tools/build.cjs && node tools/package.cjs",
+    "test:browser": "node tools/build.cjs --check && node tools/browser-check.cjs"
+  }
+}

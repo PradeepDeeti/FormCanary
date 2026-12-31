@@ -1,0 +1,28 @@
+name: Check extension
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: 24
+      - run: npm test
+      - run: npm run package
+      - name: Verify packages and tracked source files
+        shell: bash
+        run: |
+          git diff --exit-code
+          (cd dist && sha256sum --check SHA256SUMS)
+          unzip -tq dist/formcanary-chrome-*.zip
+          unzip -tq dist/formcanary-source-*.zip
+          diff -u <(git ls-files | LC_ALL=C sort) <(unzip -Z1 dist/formcanary-source-*.zip | LC_ALL=C sort)
+      - run: npm install --ignore-scripts --no-save --no-package-lock playwright@1.62.1
+      - run: ./node_modules/.bin/playwright install --with-deps chromium --no-shell
+      - run: npm run test:browser

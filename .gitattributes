@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+extension/beacon.js linguist-generated=true
+extension/monitor.js linguist-generated=true

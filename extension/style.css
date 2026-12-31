@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light;
+  --ink: #103d36;
+  --muted: #4c635e;
+  --light: #e1e9e3;
+  --paper: #fcfcf8;
+  --green: #087258;
+  --mint: #e0f6e9;
+  --orange: #8c3618;
+  --warm: #ffebdb;
+  font: 14px/1.48 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p, ul { margin: 0 }
+img { display: block; flex: none }
+button { color: inherit; background: transparent; font: inherit; border: 0; padding: 0; cursor: pointer; border-radius: 6px }
+button:disabled { cursor: progress; opacity: .65 }
+:focus-visible { outline: 3px solid #196ebc; outline-offset: 3px }
+h1 { font-size: 21px; letter-spacing: -.7px; line-height: 1.2 }
+h2 { font-size: 15px; letter-spacing: -.23px }
+h3 { font-size: 14px; margin-top: 16px }
+p { color: var(--muted); font-size: 13px; text-wrap: pretty }
+.popup { width: 374px; max-height: 594px; overflow-y: auto }
+.popup main, .panelContent { padding: 0 18px }
+.bar, .brand, .bottom, .heading, .line, .switch, .warning, .primary { display: flex; align-items: center }
+.bar, .bottom, .heading, .line { justify-content: space-between }
+.bar { padding: 17px 20px 16px }
+.brand { font-size: 18px; font-weight: 740; letter-spacing: -.7px; gap: 8px }
+#version { color: var(--muted); font-size: 11px; font-weight: 550; letter-spacing: 0 }
+.switch { gap: 7px; font-size: 13px; color: var(--green); font-weight: 650; min-height: 32px }
+.switch span { width: 34px; height: 21px; display: block; border-radius: 18px; background: var(--green); padding: 3px }
+.switch span::after { content: ""; display: block; margin-left: auto; background: white; border-radius: 50%; height: 15px; width: 15px }
+.switch:hover span { background: var(--ink) }
+.hero { text-align: center; padding: 20px 18px 22px; background: var(--mint); border-radius: 18px }
+.hero img { margin: -6px auto 12px }
+.hero p { margin: 7px auto 0; color: #355b52; max-width: 285px; text-wrap: balance }
+.intro { padding: 18px 4px 1px }
+.intro p, .dialogBody p { margin-top: 4px }
+.primary { width: 100%; background: var(--ink); color: white; min-height: 44px; gap: 10px; justify-content: center; font-size: 14px; font-weight: 640; border-radius: 12px; margin-top: 16px }
+.primary span { font-size: 18px; font-weight: 400; line-height: 1 }
+.primary:hover { background: #185e52 }
+.bottom { margin: 16px 20px 0; border-top: 1px solid var(--light); padding: 10px 2px 12px }
+.link { padding: 5px 0; font-size: 13px; color: var(--green); font-weight: 620 }
+.link:hover { text-decoration: underline; text-underline-offset: 3px }
+.host { margin: -2px 2px 13px; color: var(--muted); overflow-wrap: anywhere; font-size: 13px; font-weight: 550; display: flex; align-items: center; gap: 8px }
+.host::before { content: ""; display: block; width: 7px; height: 7px; flex: none; border-radius: 50%; background: #139667; box-shadow: 0 0 0 3px #d6f6e4; margin: 0 3px }
+.unavailable { background: #eff1ef; text-align: left }
+.unavailable h1 { font-size: 18px }
+.unavailable p { max-width: none }
+.warning { padding: 16px 14px; gap: 12px; color: var(--orange); background: var(--warm); border-radius: 16px }
+.warning h1 { font-size: 18px; letter-spacing: -.45px }
+.warning p { margin-top: 4px; color: #763719; line-height: 1.4 }
+.heading { margin: 13px 2px 6px; min-height: 28px }
+.notices { padding: 0 12px; list-style: none; background: white; border: 1px solid var(--light); border-radius: 14px; overflow-y: auto; max-height: 182px }
+.notices li { padding: 12px 0 }
+.notices li + li { border-top: 1px solid var(--light) }
+.line { gap: 5px }
+.domain { font-size: 14px; font-weight: 650; overflow-wrap: anywhere; font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: -.35px }
+.count { padding: 1px 6px; border-radius: 6px; background: var(--warm); color: var(--orange); font-size: 12px; font-weight: bold }
+.meta, time { font-size: 12px; margin-top: 3px; color: var(--muted) }
+time { font-variant-numeric: tabular-nums }
+.note { margin: 14px 2px 0; font-size: 12.5px }
+.limited { color: var(--orange); background: var(--warm); border-radius: 10px; padding: 10px 12px }
+.limited p { margin-top: 3px; font-size: inherit; color: inherit }
+.limited .link { margin-top: 4px; color: inherit; text-decoration: underline }
+#loading { padding: 12px }
+#error { margin: 10px 2px 0; color: var(--orange) }
+dialog { padding: 0; max-width: calc(100% - 24px); max-height: calc(100% - 24px); color: var(--ink); background: var(--paper); border: 0; border-radius: 18px }
+dialog::backdrop { background: #0e2926aa }
+.dialogBody { padding: 20px }
+.dialogBody h2 { font-size: 18px }
+@media (forced-colors: active) {
+  button, .warning, .notices, .switch span { border: 1px solid ButtonText }
+}
