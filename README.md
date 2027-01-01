@@ -75,7 +75,7 @@ A request can fail. We can’t tell who owns the destination, whether they store
 <details>
 <summary>What can it miss?</summary>
 
-FormCanary covers top-level HTTPS pages and HTTP on `localhost` or `127.0.0.1`. Internal Chrome pages, protected pages and incognito windows are excluded.
+FormCanary covers top-level HTTPS pages and HTTP on `localhost` or `127.0.0.1`. Internal Chrome pages and protected pages are excluded. Incognito windows stay off until you turn on **Allow in Incognito** in `chrome://extensions`.
 
 It recognizes trusted edits in email fields and text inputs with email labels or hints like `E-mailadres`, even on forms added later. It can miss frames, unmarked fields, some autofill, transformed addresses, large requests and activity near submission or navigation.
 

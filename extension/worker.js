@@ -12,6 +12,7 @@ const origins = FormCanary.hosts;
 const filters = { urls: origins, types: ['xmlhttprequest', 'image', 'ping', 'other'] };
 const popup = chrome.runtime.getURL('popup.html');
 let enabled = false;
+let needsShutdown = false;
 let generation = 0;
 // Cache by document, never by URL. A service worker restart is a cache miss:
 // ask the exact isolated content script whether it has an active field.
@@ -79,10 +80,11 @@ function onRequest(details) {
 }
 
 function stopListening() {
+  const before = chrome.webRequest.onBeforeRequest;
+  if (enabled || before.hasListener(onRequest)) needsShutdown = true;
   enabled = false;
   generation++;
   watching.clear();
-  const before = chrome.webRequest.onBeforeRequest;
   if (before.hasListener(onRequest)) before.removeListener(onRequest);
 }
 
@@ -90,23 +92,45 @@ async function reconcile() {
   const granted = await chrome.permissions.contains({ origins });
   if (!granted) stopListening();
   else {
+    needsShutdown = false;
     const before = chrome.webRequest.onBeforeRequest;
     if (!before.hasListener(onRequest)) before.addListener(onRequest, filters, ['requestBody']);
   }
-  const present = await chrome.scripting.getRegisteredContentScripts({ ids:scripts.map(script => script.id) });
+  const ids = scripts.map(script => script.id);
+  const present = await chrome.scripting.getRegisteredContentScripts({ ids });
   if (granted) {
     const missing = scripts.filter(script => !present.some(item => item.id === script.id));
     const changed = scripts.filter(script => present.some(item =>
       item.id === script.id && item.js?.join() !== script.js.join()));
     if (changed.length) await chrome.scripting.updateContentScripts(changed);
-    if (missing.length) await chrome.scripting.registerContentScripts(missing);
-  } else if (present.length) {
-    await chrome.scripting.unregisterContentScripts({ ids:present.map(item => item.id) });
-    const tabs = await chrome.tabs.query({});
-    await Promise.allSettled(tabs.flatMap(tab => [
-      chrome.tabs.sendMessage(tab.id, { type: 'shutdown' }, { frameId: 0 }),
-      badge(tab.id, 0)
-    ]));
+    if (missing.length) {
+      try {
+        await chrome.scripting.registerContentScripts(missing);
+      } catch (error) {
+        // In split incognito mode, the peer worker can register the same IDs concurrently.
+        const current = await chrome.scripting.getRegisteredContentScripts({ ids });
+        const readyNow = scripts.every(script => current.some(item =>
+          item.id === script.id && item.js?.join() === script.js.join()));
+        if (!readyNow) throw error;
+      }
+    }
+  } else {
+    if (present.length) {
+      try {
+        await chrome.scripting.unregisterContentScripts({ ids:present.map(item => item.id) });
+      } catch (error) {
+        const current = await chrome.scripting.getRegisteredContentScripts({ ids });
+        if (current.length) throw error;
+      }
+    }
+    if (present.length || needsShutdown) {
+      needsShutdown = false;
+      const tabs = await chrome.tabs.query({});
+      await Promise.allSettled(tabs.flatMap(tab => [
+        chrome.tabs.sendMessage(tab.id, { type: 'shutdown' }, { frameId: 0 }),
+        badge(tab.id, 0)
+      ]));
+    }
   }
   enabled = granted;
   return enabled;
@@ -125,6 +149,7 @@ function syncAccess() {
 
 chrome.permissions.onAdded.addListener(syncAccess);
 chrome.permissions.onRemoved.addListener(() => {
+  needsShutdown = true;
   stopListening();
   syncAccess();
 });

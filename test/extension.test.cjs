@@ -151,6 +151,7 @@ function build({ beacon = false, mainFirst = false } = {}) {
   });
   return {
     start, log, events, document, field, form, isolated, main, navigator, native, calls,
+    get chrome() { return chrome; },
     get registered() { return scripts.length; },
     get scripts() { return scripts; },
     get requestListeners() { return chrome.webRequest.onBeforeRequest.listeners.size; },
@@ -252,6 +253,28 @@ test('a previously granted install upgrades old script registrations without dup
   await x.setAccess(false);
   assert.equal(x.requestListeners,0);
   assert.equal(x.registered,0);
+});
+
+test('split incognito worker handles concurrent script registration and peer unregistration', async () => {
+  const x = build();
+  await x.start();
+  const originalRegister = x.chrome.scripting.registerContentScripts;
+  x.chrome.scripting.registerContentScripts = async data => {
+    await originalRegister(data);
+    throw new Error("Duplicate script ID 'formcanary-monitor'");
+  };
+  assert.equal(await x.setAccess(true), true);
+  assert.equal(x.requestListeners, 1);
+  assert.equal(x.registered, 2);
+  x.event('input');
+  await x.request();
+  assert.equal(x.badge, '1');
+  // Peer worker already unregistered the shared scripts before this worker handles onRemoved.
+  x.scripts.length = 0;
+  assert.equal(await x.setAccess(false), false);
+  assert.equal(x.requestListeners, 0);
+  assert.equal(x.badge, '');
+  assert.ok(x.log.some(entry => entry.type === 'shutdown'));
 });
 
 async function enabled(options) {
@@ -742,7 +765,7 @@ test('no static site grants or persistent storage permissions', () => {
   assert.deepEqual(manifest.permissions.sort(),['scripting','webRequest']);
   assert.equal(manifest.host_permissions,undefined);
   assert.equal(manifest.content_scripts,undefined);
-  assert.equal(manifest.incognito,'not_allowed');
+  assert.equal(manifest.incognito,'split');
   assert.match(manifest.content_security_policy.extension_pages,/connect-src 'none'/);
   for (const name of [manifest.background.service_worker,manifest.action.default_popup,...Object.values(manifest.icons)]) {
     assert.ok(fs.existsSync(path.join(root,name)));

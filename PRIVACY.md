@@ -2,7 +2,7 @@
 
 ## Your choice
 
-Monitoring starts after you grant access in the popup. Site access applies across supported pages until you revoke it. Use the **On** switch to turn it off, or remove the extension in Chrome. The offline demo is available without access.
+Monitoring starts after you grant access in the popup. Site access applies across supported pages until you revoke it. Use the **On** switch to turn it off, or remove the extension in Chrome. Incognito windows stay off unless you also turn on **Allow in Incognito** in Chrome’s extension details, where FormCanary runs in a separate split worker with isolated in-memory state. The offline demo is available without access.
 
 ## What Chrome provides
 

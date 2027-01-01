@@ -3,7 +3,7 @@
   'use strict';
   if (window !== window.top || !isSecureContext || !crypto.subtle) return;
   if (globalThis.formCanaryRunning) return;
-  const monitorVersion = "0.1.6";
+  const monitorVersion = "0.1.7";
 
   // extension/inspect.js
   // In each injected script this binding is private to its enclosing function.

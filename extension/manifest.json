@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "FormCanary",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "minimum_chrome_version": "106",
   "description": "Get a local alert when a request contains your email before a form submission is observed.",
   "permissions": ["scripting", "webRequest"],
@@ -20,5 +20,5 @@
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; img-src 'self'"
   },
-  "incognito": "not_allowed"
+  "incognito": "split"
 }
